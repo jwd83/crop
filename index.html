@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Tool</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Image Crop Tool</h1>
+        <p>Upload, drop, or paste an image. Select a crop area and save or copy it.</p>
+      </header>
+
+      <section class="controls">
+        <label class="file-btn" for="fileInput">Upload Image</label>
+        <input id="fileInput" type="file" accept="image/*" />
+
+        <button id="modeRect" class="mode active" type="button">Rectangle</button>
+        <button id="modeSquare" class="mode" type="button">Square</button>
+
+        <button id="downloadBtn" type="button" disabled>Save Crop</button>
+        <button id="copyBtn" type="button" disabled>Copy Crop</button>
+      </section>
+
+      <section class="dimensions">
+        <p id="originalDims">Original: -</p>
+        <p id="cropDims">Crop: -</p>
+      </section>
+
+      <section id="dropZone" class="canvas-wrap">
+        <canvas id="imageCanvas" width="960" height="600"></canvas>
+        <p class="hint">Drag & drop or paste (Ctrl/Cmd + V) an image here.</p>
+      </section>
+
+      <section class="preview">
+        <h2>Preview</h2>
+        <p id="previewDims">Preview: -</p>
+        <canvas id="previewCanvas" width="240" height="240"></canvas>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

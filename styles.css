@@ -1,0 +1,181 @@
+:root {
+  --bg: #f5f2eb;
+  --panel: #fffaf0;
+  --ink: #1f1f1f;
+  --accent: #0d6c91;
+  --accent-2: #157a42;
+  --line: #d6cec2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, #f7e7cf 0%, transparent 30%),
+    radial-gradient(circle at 85% 10%, #c8e5f0 0%, transparent 35%),
+    linear-gradient(145deg, #f2f0eb, #ede6d8);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+header {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem;
+}
+
+.dimensions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.7rem 0.8rem;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.9rem;
+}
+
+.dimensions p,
+#previewDims {
+  color: #3b352d;
+}
+
+button,
+.file-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+button:hover,
+.file-btn:hover {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mode.active {
+  border-color: var(--accent);
+  background: #def1f8;
+}
+
+#downloadBtn:not(:disabled) {
+  background: #dcf4e5;
+  border-color: var(--accent-2);
+}
+
+#copyBtn:not(:disabled) {
+  background: #e2f2fa;
+  border-color: var(--accent);
+}
+
+#fileInput {
+  display: none;
+}
+
+.canvas-wrap {
+  position: relative;
+  border: 2px dashed #9a8f7f;
+  background: #fff;
+  border-radius: 14px;
+  min-height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.canvas-wrap.dragging {
+  border-color: var(--accent);
+  background: #f1f9fc;
+}
+
+#imageCanvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 65vh;
+  display: block;
+  touch-action: none;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #6f665b;
+  text-align: center;
+  pointer-events: none;
+}
+
+.preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+#previewCanvas {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+#status {
+  min-height: 1.2rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .controls {
+    gap: 0.45rem;
+  }
+}
